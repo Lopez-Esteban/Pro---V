@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cactario Vivi's</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2fbe0;
+      color: #2f4f4f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: 2.5rem;
+      color: #4a7c59;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+
+    .tips {
+      width: 20%;
+      padding: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: opacity 0.5s ease-in-out;
+      text-align: center;
+    }
+
+    .center-images {
+      width: 60%;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .product {
+      width: 30%;
+      margin: 10px;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+    }
+
+    /* Fade animation */
+    .fade {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cactario Vivi's</h1>
+
+  <div class="container">
+    <!-- Consejo izquierdo -->
+    <div class="tips" id="leftTip" onclick="changeTip('left')">
+      🌱 Consejo: Riega tus cactus solo cuando la tierra esté completamente seca.
+    </div>
+
+    <!-- Imágenes centrales -->
+    <div class="center-images">
+      <div class="product">
+        <img src="imagenes/Cactu.jpeg" alt="Cactus">
+      </div>
+      <div class="product">
+        <img src="imagenes/Maceta.jpeg" alt="Macetas">
+      </div>
+      <div class="product">
+        <img src="imagenes/Abono.jpeg" alt="Abonos">
+      </div>
+    </div>
+
+    <!-- Consejo derecho -->
+    <div class="tips" id="rightTip" onclick="changeTip('right')">
+      🌵 Consejo: Usa macetas con buen drenaje para evitar el exceso de agua.
+    </div>
+  </div>
+
+  <script>
+    const leftTips = [
+      "🌱 Consejo: Riega tus cactus solo cuando la tierra esté completamente seca.",
+      "💧 Consejo: Evita mojar las hojas o tallos al regar.",
+      "🌞 Consejo: Ubica tus plantas en lugares con buena luz natural.",
+    ];
+
+    const rightTips = [
+      "🌵 Consejo: Usa macetas con buen drenaje para evitar el exceso de agua.",
+      "🌿 Consejo: Gira las macetas cada semana para crecimiento uniforme.",
+      "🌵 Consejo: Limpia el polvo de las hojas para que respiren mejor.",
+    ];
+
+    let leftIndex = 0;
+    let rightIndex = 0;
+
+    function changeTip(side) {
+      const element = document.getElementById(side + "Tip");
+      element.classList.add("fade");
+
+      setTimeout(() => {
+        if (side === "left") {
+          leftIndex = (leftIndex + 1) % leftTips.length;
+          element.innerText = leftTips[leftIndex];
+        } else {
+          rightIndex = (rightIndex + 1) % rightTips.length;
+          element.innerText = rightTips[rightIndex];
+        }
+        element.classList.remove("fade");
+      }, 500);
+    }
+  </script>
+</body>
+</html>
